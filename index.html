@@ -97,10 +97,12 @@
 
     .route { position: absolute; inset: 0; opacity: .75; pointer-events: none; }
     .route svg { width: 100%; height: 100%; }
-    .pin { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: min(210px, 42vw); border-radius: 22px; background: rgba(3, 10, 25, .78); border: 1px solid rgba(255,255,255,.16); color: white; padding: 12px; display: grid; gap: 8px; text-align: left; box-shadow: 0 18px 60px rgba(0,0,0,.36), 0 0 28px var(--glow); z-index: 2; }
-    .pin-dot { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, white, var(--pin), #2d1134 72%); box-shadow: 0 0 24px var(--pin); display: inline-block; margin-right: 8px; vertical-align: -5px; }
-    .pin strong { font-size: .92rem; letter-spacing: -.03em; }
-    .pin small { color: var(--muted); display: block; line-height: 1.35; }
+    .pin { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: 74px; border-radius: 18px; background: rgba(3, 10, 25, .78); border: 1px solid rgba(255,255,255,.16); color: white; padding: 7px; display: grid; gap: 8px; text-align: left; box-shadow: 0 18px 60px rgba(0,0,0,.36), 0 0 28px var(--glow); z-index: 2; }
+    .pin-dot { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, white, var(--pin), #2d1134 72%); box-shadow: 0 0 24px var(--pin); display: inline-block; margin-right: 5px; vertical-align: -3px; }
+    .pin strong { font-size: .62rem; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing: -.03em; }
+    .pin small { color: var(--muted); display: none; line-height: 1.25; font-size: .58rem; }
+    .pin-count { color: var(--gold); font-weight: 1000; }
+    .audio-on { background: linear-gradient(135deg, rgba(103,255,200,.32), rgba(81,242,255,.22)); box-shadow: inset 0 0 0 1px rgba(103,255,200,.34), 0 0 26px rgba(103,255,200,.18); }
     .pin:hover, .pin.selected { box-shadow: 0 24px 80px rgba(0,0,0,.45), 0 0 42px var(--pin); border-color: color-mix(in srgb, var(--pin), white 25%); }
     .pin.selected { outline: 2px solid var(--pin); }
 
@@ -140,7 +142,7 @@
     .art-shade { position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.24) 44%, rgba(0,0,0,.72)); }
     .card-text { position:absolute; inset: 12px; display:flex; flex-direction:column; justify-content:space-between; z-index:3; }
     .c-top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
-    .c-name { font-weight:1000; letter-spacing:-.06em; font-size: clamp(1.15rem, 5vw, 1.6rem); line-height:.94; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+    .c-name { font-weight:1000; letter-spacing:-.06em; font-size: clamp(1rem, 4.2vw, 1.45rem); line-height:.96; max-width: 78%; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
     .badge { border-radius:999px; padding:6px 9px; background: rgba(0,0,0,.42); border:1px solid rgba(255,255,255,.2); color: var(--gold); font-size:.68rem; font-weight:1000; text-transform:uppercase; white-space: nowrap; }
     .c-bottom { display:grid; gap:8px; }
     .move { border-radius: 14px; padding:10px; background: rgba(0,0,0,.42); border:1px solid rgba(255,255,255,.16); backdrop-filter: blur(10px); }
@@ -181,7 +183,7 @@
       .topbar { flex-direction: column; }
       .stage { grid-template-columns: 1fr; }
       .map-canvas { min-height: 520px; }
-      .pin { width: min(190px, 45vw); padding: 10px; }
+      .pin { width: 70px; padding: 6px; }
       .side-panel { min-height: auto; }
     }
     @media (max-width: 520px) {
@@ -189,9 +191,11 @@
       .panel { border-radius: 22px; }
       .panel-inner { padding: 14px; }
       .map-canvas { min-height: 460px; }
-      .pin { width: 150px; border-radius: 18px; }
-      .pin strong { font-size: .78rem; }
-      .pin small { font-size: .66rem; }
+      .pin { width: 36px; border-radius: 999px; padding: 7px; aspect-ratio: 1; place-items: center; }
+      .pin strong { display:none; }
+      .pin small { display:none; }
+      .pin-dot { margin-right: 0; vertical-align: 0; }
+      .map-title h2, .side-title h2 { font-size: 1.55rem; }
       .collection-grid { grid-template-columns: repeat(5, minmax(48px, 1fr)); gap:6px; }
       .mini-card { min-height: 98px; border-radius: 10px; padding: 6px; }
       .mini-card b { font-size:.62rem; }
@@ -205,13 +209,13 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="eyebrow">No check-in · map themed · rare image collection</div>
+        <div class="eyebrow">Busan CSV · generated art · cinematic BGM</div>
         <h1>HOLO MAP<br>PACK</h1>
-        <p class="subtitle">지도 핀을 눌러 지역과 영화 무드가 결합된 카드팩을 열고, 마지막 rare 이미지를 컬렉션에 저장하세요.</p>
+        <p class="subtitle">부산 영화 로케이션 CSV에서 뽑은 실제 촬영지 핀을 누르고, 생성 이미지 rare 카드와 함께 카드팩을 저장하세요.</p>
       </div>
       <aside class="status-pill" data-testid="status-pill">
-        <strong id="statusTitle">A0 · 지도에서 핀을 선택하세요</strong>
-        <span id="statusDesc">위치 인증 없이 핀 클릭만으로 카드팩을 얻는 MVP입니다.</span>
+        <strong id="statusTitle">A0 · 부산 촬영지 핀을 선택하세요</strong>
+        <span id="statusDesc">CSV 기반 부산 영화 로케이션 핀 16개를 대표 카드팩으로 엽니다.</span>
       </aside>
     </header>
 
@@ -220,8 +224,8 @@
         <div class="panel-inner">
           <div class="map-head">
             <div class="map-title">
-              <h2>시네마 핀 지도</h2>
-              <p>장소/지역 테마와 영화 무드가 연결된 핀을 선택하세요.</p>
+              <h2>부산 영화 로케이션 지도</h2>
+              <p>제공된 촬영 이력 CSV에서 부산 좌표를 필터링해 대표 촬영지 핀을 배치했습니다.</p>
             </div>
             <button class="secondary" id="returnMapBtn" type="button">지도 보기</button>
           </div>
@@ -234,17 +238,18 @@
       <section class="panel side-panel" aria-label="카드팩 개봉">
         <div class="panel-inner">
           <div class="side-title">
-            <h2 id="sideTitle">핀을 고르면 팩이 깨어납니다</h2>
-            <p id="sideCopy">첫 번째 버전은 실제 방문 인증 없이 지도 탐색과 수집 재미에 집중합니다.</p>
+            <h2 id="sideTitle">부산 촬영지를 고르면 팩이 깨어납니다</h2>
+            <p id="sideCopy">방문 인증 없이, 실제 부산 로케이션 데이터와 생성 이미지/BGM으로 수집 재미에 집중합니다.</p>
           </div>
 
           <div class="context-card" id="contextCard" data-testid="context-card">
             <b id="contextName">아직 선택된 핀이 없습니다</b>
-            <span id="contextDesc">지도에서 핀을 눌러 지역과 영화 무드가 결합된 카드팩을 생성하세요.</span>
+            <span id="contextDesc">지도에서 부산 촬영지 핀을 눌러 실제 작품 이력 기반 카드팩을 생성하세요.</span>
             <div class="context-meta" id="contextMeta"></div>
           </div>
 
           <div class="controls">
+            <button class="secondary" id="bgmToggle" type="button" data-testid="bgm-toggle" aria-pressed="false">BGM 켜기</button>
             <label class="file-button" for="packUpload">팩 이미지 업로드</label>
             <input id="packUpload" type="file" accept="image/*" />
             <label class="file-button" for="cardUpload">카드 이미지 업로드</label>
@@ -252,7 +257,7 @@
           </div>
 
           <div class="pack-zone" id="packZone" data-testid="pack-zone">
-            <div class="empty-note" id="emptyNote">핀을 선택하면 봉인된 카드팩이 나타납니다.</div>
+            <div class="empty-note" id="emptyNote">부산 촬영지 핀을 선택하면 봉인된 카드팩이 나타납니다.</div>
             <div class="pack hidden" id="pack" data-testid="pack" role="button" tabindex="0" aria-label="카드팩 열기">
               <div class="pack-top"></div>
               <div class="tear-handle">DRAG OR CLICK TO TEAR</div>
@@ -290,14 +295,1135 @@
     const PACK_SIZE = 5;
     const CARD_IMAGES = [];
     const RARITY_WEIGHTS = { holo: 0.60, ultra: 0.28, secret: 0.12 };
+    const DATA_PROVENANCE = {
+      "source": "/Users/jeean/Downloads/영화 로케이션 촬영 이력.csv",
+      "sourceSha256": "fe737d8a3e8ceaf643e8fe882997e39ea1b66e99949d4bf8a30f72f566406fc6",
+      "generatedAt": "2026-05-30T07:30:00Z",
+      "encoding": "cp949",
+      "filter": "시도 === 부산광역시 + valid 위도/경도",
+      "groupingKey": "촬영장소명",
+      "selectionRule": "top 16 grouped places by source row count; displayX/displayY may include explicit offset to avoid overlapping markers",
+      "busanRowsWithCoordinates": 1540,
+      "selectedPins": 16,
+      "bbox": {
+        "minLat": 35.0056348,
+        "maxLat": 35.3601336,
+        "minLng": 128.8131912,
+        "maxLng": 129.2836361
+      },
+      "selectedSourceCounts": {
+        "부산영화촬영스튜디오": 44,
+        "광안대교": 16,
+        "수영만요트경기장": 15,
+        "부산영상위원회": 12,
+        "부산외국어대학교 우암캠퍼스": 12,
+        "부산외국어대학교 남산동캠퍼스": 10,
+        "자갈치시장": 10,
+        "부산역": 10,
+        "해운대해수욕장": 9,
+        "부산항만공사": 9,
+        "부산고등법원": 8,
+        "동서대학교": 8,
+        "벡스코": 8,
+        "남해지방해양경찰청 교육센터(구 부산해사고등학교)": 7,
+        "경성대학교": 7,
+        "동남권원자력의학원": 7
+      },
+      "selectedSourceIds": {
+        "부산영화촬영스튜디오": [
+          "K06190-A-006",
+          "K14329-A-012",
+          "K15643-A-011",
+          "K16682-A-019",
+          "K21186-A-045"
+        ],
+        "광안대교": [
+          "K09742-A-013",
+          "K13232-A-011",
+          "K14240-A-022",
+          "K10079-A-005",
+          "K10090-A-010"
+        ],
+        "수영만요트경기장": [
+          "K09430-A-005",
+          "K10079-A-024",
+          "K14240-A-007",
+          "K14780-A-011",
+          "K15798-A-022"
+        ],
+        "부산영상위원회": [
+          "K15269-A-005",
+          "K06183-A-006",
+          "K06279-A-002",
+          "K06697-A-027",
+          "K09385-A-008"
+        ],
+        "부산외국어대학교 우암캠퍼스": [
+          "K15297-A-008",
+          "K14999-A-015",
+          "K14530-A-004",
+          "K15172-A-010",
+          "K20550-A-010"
+        ],
+        "부산외국어대학교 남산동캠퍼스": [
+          "K17749-A-013",
+          "K14530-A-003",
+          "K15643-A-025",
+          "K15925-A-004",
+          "K16111-A-007"
+        ],
+        "자갈치시장": [
+          "K21348-A-021",
+          "K05666-A-001",
+          "K14109-A-006",
+          "K10097-A-017",
+          "K12483-A-006"
+        ],
+        "부산역": [
+          "K02155-A-001",
+          "K06121-A-011",
+          "K09927-A-002",
+          "K13533-A-020",
+          "K15103-A-007"
+        ],
+        "해운대해수욕장": [
+          "K01969-A-001",
+          "K14099-A-025",
+          "K12483-A-003",
+          "K12629-A-003",
+          "K03622-A-003"
+        ],
+        "부산항만공사": [
+          "K09742-A-018",
+          "K10079-A-016",
+          "K13232-A-009",
+          "K14112-A-018",
+          "K16231-A-007"
+        ],
+        "부산고등법원": [
+          "K05421-A-011",
+          "K14240-A-002",
+          "K14977-A-013",
+          "K16111-A-015",
+          "K19406-A-023"
+        ],
+        "동서대학교": [
+          "K07316-A-002",
+          "K13232-A-016",
+          "K14109-A-008",
+          "K14329-A-013",
+          "K15301-A-002"
+        ],
+        "벡스코": [
+          "K10381-A-017",
+          "K13844-A-015",
+          "K21621-A-011",
+          "K09843-A-007",
+          "K06046-A-001"
+        ],
+        "남해지방해양경찰청 교육센터(구 부산해사고등학교)": [
+          "K09742-A-006",
+          "K17361-A-034",
+          "K16933-A-004",
+          "K17593-A-029",
+          "K10079-A-010"
+        ],
+        "경성대학교": [
+          "K09742-A-003",
+          "K06183-A-004",
+          "K06279-A-004",
+          "K09369-A-004",
+          "K16480-A-009"
+        ],
+        "동남권원자력의학원": [
+          "K14347-A-007",
+          "K14112-A-022",
+          "K14780-A-014",
+          "K15846-A-012",
+          "K16143-A-014"
+        ]
+      }
+    };
     const PINS = [
-      { id: 'hongdae', name: '홍대 네온 골목', region: '서울 홍대', theme: '인디 청춘 영화', mood: '비 오는 밤, 기타 리프, 네온 간판', x: '28%', y: '30%', color: '#51f2ff', c1: '#0e7490', c2: '#581c87', icon: '🎸' },
-      { id: 'busan', name: '부산 항구 새벽', region: '부산 영도', theme: '누아르 추격극', mood: '안개 낀 부두, 오래된 필름 그레인', x: '67%', y: '72%', color: '#ff4fd8', c1: '#7f1d1d', c2: '#1e1b4b', icon: '🚢' },
-      { id: 'jeju', name: '제주 바람 초원', region: '제주 오름', theme: '로드무비 판타지', mood: '바람, 초록 능선, 별빛', x: '42%', y: '78%', color: '#67ffc8', c1: '#166534', c2: '#0f766e', icon: '🌬️' },
-      { id: 'gangneung', name: '강릉 심야 극장', region: '강릉 해변', theme: '여름 미스터리', mood: '파도 소리, 낡은 극장, 푸른 그림자', x: '76%', y: '27%', color: '#ffd76a', c1: '#1d4ed8', c2: '#78350f', icon: '🌊' },
-      { id: 'jongno', name: '종로 필름 아카이브', region: '서울 종로', theme: '클래식 멜로', mood: '필름 릴, 오래된 서점, 금빛 먼지', x: '49%', y: '48%', color: '#9d7cff', c1: '#6d28d9', c2: '#7c2d12', icon: '🎞️' }
+      {
+        "id": "busan-film-studio",
+        "name": "부산영화촬영스튜디오",
+        "region": "부산 해운대구",
+        "district": "해운대구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "필름 라이트가 번지는 스튜디오의 밤",
+        "lat": 35.1605866,
+        "lng": 129.1399463,
+        "projectedX": 66.3,
+        "projectedY": 55.3,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "displayX": 66.3,
+        "displayY": 55.3,
+        "sourceCount": 44,
+        "sourceIds": [
+          "K06190-A-006",
+          "K14329-A-012",
+          "K15643-A-011",
+          "K16682-A-019",
+          "K21186-A-045"
+        ],
+        "address": "부산광역시 해운대구 해운대해변로 52",
+        "color": "#51f2ff",
+        "c1": "#0e7490",
+        "c2": "#581c87",
+        "icon": "🎬",
+        "works": [
+          {
+            "title": "달마야, 서울가자",
+            "year": "2004",
+            "scene": "부산광역시 해운대구 해운대해변로 52",
+            "sourceId": "K06190-A-006"
+          },
+          {
+            "title": "연평해전",
+            "year": "2015",
+            "scene": "부산광역시 해운대구 해운대해변로 52",
+            "sourceId": "K14329-A-012"
+          },
+          {
+            "title": "아수라",
+            "year": "2016",
+            "scene": "부산광역시 해운대구 해운대해변로 52",
+            "sourceId": "K15643-A-011"
+          },
+          {
+            "title": "강철비",
+            "year": "2017",
+            "scene": "부산광역시 해운대구 해운대해변로 52",
+            "sourceId": "K16682-A-019"
+          },
+          {
+            "title": "퍼펙트맨",
+            "year": "2018",
+            "scene": "부산광역시 해운대구 해운대해변로 52",
+            "sourceId": "K21186-A-045"
+          }
+        ]
+      },
+      {
+        "id": "gwangan-bridge",
+        "name": "광안대교",
+        "region": "부산 수영구",
+        "district": "수영구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "바다 위 교량 조명과 추격의 잔상",
+        "lat": 35.1476,
+        "lng": 129.1302041,
+        "projectedX": 64.6,
+        "projectedY": 58.4,
+        "offsetX": -3.1,
+        "offsetY": 2.8,
+        "displayX": 61.5,
+        "displayY": 61.2,
+        "sourceCount": 16,
+        "sourceIds": [
+          "K09742-A-013",
+          "K13232-A-011",
+          "K14240-A-022",
+          "K10079-A-005",
+          "K10090-A-010"
+        ],
+        "address": "부산광역시 수영구 남천동 광안대교",
+        "color": "#ff4fd8",
+        "c1": "#7f1d1d",
+        "c2": "#1e1b4b",
+        "icon": "🌉",
+        "works": [
+          {
+            "title": "눈에는 눈 이에는 이",
+            "year": "2008",
+            "scene": "부산 광안대교",
+            "sourceId": "K09742-A-013"
+          },
+          {
+            "title": "박수건달",
+            "year": "2012",
+            "scene": "부산광역시 수영구 남천동 광안대교",
+            "sourceId": "K13232-A-011"
+          },
+          {
+            "title": "황제를 위하여",
+            "year": "2014",
+            "scene": "부산광역시 수영구 남천동 광안대교",
+            "sourceId": "K14240-A-022"
+          },
+          {
+            "title": "마린보이",
+            "year": "2009",
+            "scene": "광안대교 하판",
+            "sourceId": "K10079-A-005"
+          },
+          {
+            "title": "인사동 스캔들",
+            "year": "2009",
+            "scene": "부산광역시 수영구 남천동 광안대교",
+            "sourceId": "K10090-A-010"
+          }
+        ]
+      },
+      {
+        "id": "suyeong-yacht",
+        "name": "수영만요트경기장",
+        "region": "부산 해운대구",
+        "district": "해운대구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "요트 선착장의 푸른 반사광",
+        "lat": 35.1605866,
+        "lng": 129.1399463,
+        "projectedX": 66.3,
+        "projectedY": 55.3,
+        "offsetX": 1.3,
+        "offsetY": 7.5,
+        "displayX": 67.6,
+        "displayY": 62.8,
+        "sourceCount": 15,
+        "sourceIds": [
+          "K09430-A-005",
+          "K10079-A-024",
+          "K14240-A-007",
+          "K14780-A-011",
+          "K15798-A-022"
+        ],
+        "address": "부산광역시 해운대구 해운대해변로 84",
+        "color": "#ffd76a",
+        "c1": "#78350f",
+        "c2": "#0f172a",
+        "icon": "⛵",
+        "works": [
+          {
+            "title": "숙명",
+            "year": "2007",
+            "scene": "부산광역시 해운대구 해운대해변로 84",
+            "sourceId": "K09430-A-005"
+          },
+          {
+            "title": "마린보이",
+            "year": "2009",
+            "scene": "부산광역시 해운대구 해운대해변로 84",
+            "sourceId": "K10079-A-024"
+          },
+          {
+            "title": "황제를 위하여",
+            "year": "2014",
+            "scene": "부산광역시 해운대구 해운대해변로 84",
+            "sourceId": "K14240-A-007"
+          },
+          {
+            "title": "퇴마: 무녀굴",
+            "year": "2015",
+            "scene": "부산광역시 해운대구 해운대해변로 84",
+            "sourceId": "K14780-A-011"
+          },
+          {
+            "title": "당신, 거기 있어줄래요",
+            "year": "2016",
+            "scene": "부산광역시 해운대구 해운대해변로 84",
+            "sourceId": "K15798-A-022"
+          }
+        ]
+      },
+      {
+        "id": "busan-film-commission",
+        "name": "부산영상위원회",
+        "region": "부산 해운대구",
+        "district": "해운대구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "로케이션 헌팅 노트와 네온 지도",
+        "lat": 35.1720983,
+        "lng": 129.126341,
+        "projectedX": 63.9,
+        "projectedY": 52.6,
+        "offsetX": -6.2,
+        "offsetY": 2.0,
+        "displayX": 57.7,
+        "displayY": 54.6,
+        "sourceCount": 12,
+        "sourceIds": [
+          "K15269-A-005",
+          "K06183-A-006",
+          "K06279-A-002",
+          "K06697-A-027",
+          "K09385-A-008"
+        ],
+        "address": "부산광역시 해운대구 센텀서로 39 영상산업센터 8층",
+        "color": "#67ffc8",
+        "c1": "#166534",
+        "c2": "#0f766e",
+        "icon": "🎞️",
+        "works": [
+          {
+            "title": "비밀은 없다",
+            "year": "2015",
+            "scene": "다른 제목(행복이 가득한 집)",
+            "sourceId": "K15269-A-005"
+          },
+          {
+            "title": "페이스",
+            "year": "2004",
+            "scene": "부산광역시 해운대구 센텀서로 39 영상산업센터 8층",
+            "sourceId": "K06183-A-006"
+          },
+          {
+            "title": "우리형",
+            "year": "2004",
+            "scene": "부산광역시 해운대구 센텀서로 39 영상산업센터 8층",
+            "sourceId": "K06279-A-002"
+          },
+          {
+            "title": "소년, 천국에가다",
+            "year": "2005",
+            "scene": "부산광역시 해운대구 센텀서로 39 영상산업센터 8층",
+            "sourceId": "K06697-A-027"
+          },
+          {
+            "title": "은하해방전선",
+            "year": "2007",
+            "scene": "부산광역시 해운대구 센텀서로 39 영상산업센터 8층",
+            "sourceId": "K09385-A-008"
+          }
+        ]
+      },
+      {
+        "id": "bufs-uam",
+        "name": "부산외국어대학교 우암캠퍼스",
+        "region": "부산 남구",
+        "district": "남구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "캠퍼스 계단을 스치는 회상 장면",
+        "lat": 35.1241985,
+        "lng": 129.0828716,
+        "projectedX": 56.2,
+        "projectedY": 63.9,
+        "offsetX": -4.1,
+        "offsetY": -0.7,
+        "displayX": 52.1,
+        "displayY": 63.2,
+        "sourceCount": 12,
+        "sourceIds": [
+          "K15297-A-008",
+          "K14999-A-015",
+          "K14530-A-004",
+          "K15172-A-010",
+          "K20550-A-010"
+        ],
+        "address": "부산광역시 남구 석포로 15",
+        "color": "#9d7cff",
+        "c1": "#6d28d9",
+        "c2": "#7c2d12",
+        "icon": "🏫",
+        "works": [
+          {
+            "title": "시간이탈자",
+            "year": "2015",
+            "scene": "이전하고 남은 부지에서 촬영 진행",
+            "sourceId": "K15297-A-008"
+          },
+          {
+            "title": "성난 변호사",
+            "year": "2015",
+            "scene": "이전하고 남은 부지에서 촬영 진행, 폐교",
+            "sourceId": "K14999-A-015"
+          },
+          {
+            "title": "살인의뢰",
+            "year": "2014",
+            "scene": "폐교",
+            "sourceId": "K14530-A-004"
+          },
+          {
+            "title": "검사외전",
+            "year": "2015",
+            "scene": "폐교",
+            "sourceId": "K15172-A-010"
+          },
+          {
+            "title": "담보",
+            "year": "2019",
+            "scene": "출입국 사무소 전경, 폐교",
+            "sourceId": "K20550-A-010"
+          }
+        ]
+      },
+      {
+        "id": "bufs-namsan",
+        "name": "부산외국어대학교 남산동캠퍼스",
+        "region": "부산 금정구",
+        "district": "금정구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "언덕 위 캠퍼스의 청춘 컷",
+        "lat": 35.2671101,
+        "lng": 129.0790658,
+        "projectedX": 55.5,
+        "projectedY": 30.0,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "displayX": 55.5,
+        "displayY": 30.0,
+        "sourceCount": 10,
+        "sourceIds": [
+          "K17749-A-013",
+          "K14530-A-003",
+          "K15643-A-025",
+          "K15925-A-004",
+          "K16111-A-007"
+        ],
+        "address": "부산광역시 금정구 금샘로485번길 65",
+        "color": "#fb7185",
+        "c1": "#9f1239",
+        "c2": "#312e81",
+        "icon": "🎓",
+        "works": [
+          {
+            "title": "남산의 부장들",
+            "year": "2019",
+            "scene": "미국 청문회장과 청와대 내부, 비행 장면 등",
+            "sourceId": "K17749-A-013"
+          },
+          {
+            "title": "살인의뢰",
+            "year": "2014",
+            "scene": "부산광역시 금정구 금샘로485번길 65",
+            "sourceId": "K14530-A-003"
+          },
+          {
+            "title": "아수라",
+            "year": "2016",
+            "scene": "부산광역시 금정구 금샘로485번길 65",
+            "sourceId": "K15643-A-025"
+          },
+          {
+            "title": "1급기밀",
+            "year": "2016",
+            "scene": "부산광역시 금정구 금샘로485번길 65",
+            "sourceId": "K15925-A-004"
+          },
+          {
+            "title": "보통사람",
+            "year": "2017",
+            "scene": "부산광역시 금정구 금샘로485번길 65",
+            "sourceId": "K16111-A-007"
+          }
+        ]
+      },
+      {
+        "id": "jagalchi-market",
+        "name": "자갈치시장",
+        "region": "부산 중구",
+        "district": "중구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "시장 골목의 활기와 누아르 그림자",
+        "lat": 35.0965694,
+        "lng": 129.0302786,
+        "projectedX": 46.8,
+        "projectedY": 70.5,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "displayX": 46.8,
+        "displayY": 70.5,
+        "sourceCount": 10,
+        "sourceIds": [
+          "K21348-A-021",
+          "K05666-A-001",
+          "K14109-A-006",
+          "K10097-A-017",
+          "K12483-A-006"
+        ],
+        "address": "부산광역시 중구 자갈치해안로 52",
+        "color": "#38bdf8",
+        "c1": "#1d4ed8",
+        "c2": "#042f2e",
+        "icon": "🐟",
+        "works": [
+          {
+            "title": "신의 한 수: 귀수편",
+            "year": "2019",
+            "scene": "자갈치시장 4층 부산 남항관리사무소",
+            "sourceId": "K21348-A-021"
+          },
+          {
+            "title": "다큐멘터리 한대수",
+            "year": "2002",
+            "scene": "부산광역시 중구 자갈치해안로 52",
+            "sourceId": "K05666-A-001"
+          },
+          {
+            "title": "국제시장",
+            "year": "2014",
+            "scene": "부산광역시 중구 자갈치해안로 52",
+            "sourceId": "K14109-A-006"
+          },
+          {
+            "title": "해운대",
+            "year": "2009",
+            "scene": "부산광역시 중구 자갈치해안로 52",
+            "sourceId": "K10097-A-017"
+          },
+          {
+            "title": "무적자",
+            "year": "2010",
+            "scene": "부산광역시 중구 자갈치해안로 52",
+            "sourceId": "K12483-A-006"
+          }
+        ]
+      },
+      {
+        "id": "busan-station",
+        "name": "부산역",
+        "region": "부산 동구",
+        "district": "동구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "플랫폼 안내방송과 이별의 롱테이크",
+        "lat": 35.1166301,
+        "lng": 129.0434431,
+        "projectedX": 49.1,
+        "projectedY": 65.7,
+        "offsetX": 5.2,
+        "offsetY": 5.6,
+        "displayX": 54.3,
+        "displayY": 71.3,
+        "sourceCount": 10,
+        "sourceIds": [
+          "K02155-A-001",
+          "K06121-A-011",
+          "K09927-A-002",
+          "K13533-A-020",
+          "K15103-A-007"
+        ],
+        "address": "부산광역시 동구 중앙대로 206",
+        "color": "#f59e0b",
+        "c1": "#7c2d12",
+        "c2": "#111827",
+        "icon": "🚉",
+        "works": [
+          {
+            "title": "돌아온 항구의 사나이",
+            "year": "1970",
+            "scene": "부산광역시 동구 중앙대로 206",
+            "sourceId": "K02155-A-001"
+          },
+          {
+            "title": "어디선가 누군가에 무슨 일이 생기면 틀림없이 나타난다 홍반장",
+            "year": "2004",
+            "scene": "부산광역시 동구 중앙대로 206",
+            "sourceId": "K06121-A-011"
+          },
+          {
+            "title": "내 마음에 불꽃이 있어",
+            "year": "2008",
+            "scene": "부산광역시 동구 중앙대로 206",
+            "sourceId": "K09927-A-002"
+          },
+          {
+            "title": "몽타주",
+            "year": "2012",
+            "scene": "부산광역시 동구 중앙대로 206",
+            "sourceId": "K13533-A-020"
+          },
+          {
+            "title": "남과 여",
+            "year": "2015",
+            "scene": "부산광역시 동구 중앙대로 206",
+            "sourceId": "K15103-A-007"
+          }
+        ]
+      },
+      {
+        "id": "haeundae-beach",
+        "name": "해운대해수욕장",
+        "region": "부산 해운대구",
+        "district": "해운대구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "파도와 모래 위 재난영화적 스케일",
+        "lat": 35.1579401,
+        "lng": 129.1726388,
+        "projectedX": 72.2,
+        "projectedY": 55.9,
+        "offsetX": 3.9,
+        "offsetY": 1.4,
+        "displayX": 76.1,
+        "displayY": 57.3,
+        "sourceCount": 9,
+        "sourceIds": [
+          "K01969-A-001",
+          "K14099-A-025",
+          "K12483-A-003",
+          "K12629-A-003",
+          "K03622-A-003"
+        ],
+        "address": "부산광역시 해운대구 중동 1015",
+        "color": "#22c55e",
+        "c1": "#0e7490",
+        "c2": "#581c87",
+        "icon": "🌊",
+        "works": [
+          {
+            "title": "늦어도 그 날까지",
+            "year": "1969",
+            "scene": "부산광역시 해운대구 중동 1015",
+            "sourceId": "K01969-A-001"
+          },
+          {
+            "title": "찌라시 : 위험한 소문",
+            "year": "2013",
+            "scene": "부산광역시 해운대구 중동 1015",
+            "sourceId": "K14099-A-025"
+          },
+          {
+            "title": "무적자",
+            "year": "2010",
+            "scene": "부산광역시 해운대구 중동 1015",
+            "sourceId": "K12483-A-003"
+          },
+          {
+            "title": "마이 블랙 미니드레스",
+            "year": "2011",
+            "scene": "부산광역시 해운대구 중동 1015",
+            "sourceId": "K12629-A-003"
+          },
+          {
+            "title": "반노",
+            "year": "1982",
+            "scene": "바다 장면",
+            "sourceId": "K03622-A-003"
+          }
+        ]
+      },
+      {
+        "id": "busan-port-authority",
+        "name": "부산항만공사",
+        "region": "부산 중구",
+        "district": "중구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "항만의 철골과 새벽 안개",
+        "lat": 35.1005763,
+        "lng": 129.0381822,
+        "projectedX": 48.2,
+        "projectedY": 69.5,
+        "offsetX": 3.0,
+        "offsetY": 9.5,
+        "displayX": 51.2,
+        "displayY": 79.0,
+        "sourceCount": 9,
+        "sourceIds": [
+          "K09742-A-018",
+          "K10079-A-016",
+          "K13232-A-009",
+          "K14112-A-018",
+          "K16231-A-007"
+        ],
+        "address": "부산광역시 중구 대교로 122",
+        "color": "#e879f9",
+        "c1": "#7f1d1d",
+        "c2": "#1e1b4b",
+        "icon": "🚢",
+        "works": [
+          {
+            "title": "눈에는 눈 이에는 이",
+            "year": "2008",
+            "scene": "부산광역시 중구 대교로 122",
+            "sourceId": "K09742-A-018"
+          },
+          {
+            "title": "마린보이",
+            "year": "2009",
+            "scene": "부산광역시 중구 대교로 122",
+            "sourceId": "K10079-A-016"
+          },
+          {
+            "title": "박수건달",
+            "year": "2012",
+            "scene": "부산광역시 중구 대교로 122",
+            "sourceId": "K13232-A-009"
+          },
+          {
+            "title": "우는 남자",
+            "year": "2014",
+            "scene": "부산광역시 중구 대교로 122",
+            "sourceId": "K14112-A-018"
+          },
+          {
+            "title": "불한당: 나쁜 놈들의 세상",
+            "year": "2017",
+            "scene": "부산광역시 중구 대교로 122",
+            "sourceId": "K16231-A-007"
+          }
+        ]
+      },
+      {
+        "id": "busan-high-court",
+        "name": "부산고등법원",
+        "region": "부산 연제구",
+        "district": "연제구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "법정 복도의 차가운 긴장감",
+        "lat": 35.1931144,
+        "lng": 129.0731891,
+        "projectedX": 54.4,
+        "projectedY": 47.6,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "displayX": 54.4,
+        "displayY": 47.6,
+        "sourceCount": 8,
+        "sourceIds": [
+          "K05421-A-011",
+          "K14240-A-002",
+          "K14977-A-013",
+          "K16111-A-015",
+          "K19406-A-023"
+        ],
+        "address": "부산광역시 연제구 법원로 31",
+        "color": "#60a5fa",
+        "c1": "#78350f",
+        "c2": "#0f172a",
+        "icon": "⚖️",
+        "works": [
+          {
+            "title": "친구",
+            "year": "2001",
+            "scene": "부산광역시 연제구 법원로 31",
+            "sourceId": "K05421-A-011"
+          },
+          {
+            "title": "황제를 위하여",
+            "year": "2014",
+            "scene": "부산광역시 연제구 법원로 31",
+            "sourceId": "K14240-A-002"
+          },
+          {
+            "title": "영도",
+            "year": "2014",
+            "scene": "부산광역시 연제구 법원로 31",
+            "sourceId": "K14977-A-013"
+          },
+          {
+            "title": "보통사람",
+            "year": "2017",
+            "scene": "부산광역시 연제구 법원로 31",
+            "sourceId": "K16111-A-015"
+          },
+          {
+            "title": "증인",
+            "year": "2018",
+            "scene": "부산광역시 연제구 법원로 31",
+            "sourceId": "K19406-A-023"
+          }
+        ]
+      },
+      {
+        "id": "dongseo-univ",
+        "name": "동서대학교",
+        "region": "부산 사상구",
+        "district": "사상구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "도시 캠퍼스의 몽타주",
+        "lat": 35.1512784,
+        "lng": 129.0116958,
+        "projectedX": 43.4,
+        "projectedY": 57.5,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "displayX": 43.4,
+        "displayY": 57.5,
+        "sourceCount": 8,
+        "sourceIds": [
+          "K07316-A-002",
+          "K13232-A-016",
+          "K14109-A-008",
+          "K14329-A-013",
+          "K15301-A-002"
+        ],
+        "address": "부산광역시 사상구 주례로 47",
+        "color": "#f97316",
+        "c1": "#166534",
+        "c2": "#0f766e",
+        "icon": "🏙️",
+        "works": [
+          {
+            "title": "아파트",
+            "year": "2006",
+            "scene": "부산광역시 사상구 주례로 47",
+            "sourceId": "K07316-A-002"
+          },
+          {
+            "title": "박수건달",
+            "year": "2012",
+            "scene": "부산광역시 사상구 주례로 47",
+            "sourceId": "K13232-A-016"
+          },
+          {
+            "title": "국제시장",
+            "year": "2014",
+            "scene": "부산광역시 사상구 주례로 47",
+            "sourceId": "K14109-A-008"
+          },
+          {
+            "title": "연평해전",
+            "year": "2015",
+            "scene": "부산광역시 사상구 주례로 47",
+            "sourceId": "K14329-A-013"
+          },
+          {
+            "title": "엽기적인 그녀 2",
+            "year": "2016",
+            "scene": "부산광역시 사상구 주례로 47",
+            "sourceId": "K15301-A-002"
+          }
+        ]
+      },
+      {
+        "id": "bexco",
+        "name": "벡스코",
+        "region": "부산 해운대구",
+        "district": "해운대구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "국제 영화제 플래시와 컨벤션 홀",
+        "lat": 35.1686158,
+        "lng": 129.1353711,
+        "projectedX": 65.5,
+        "projectedY": 53.4,
+        "offsetX": -0.5,
+        "offsetY": -5.3,
+        "displayX": 65.0,
+        "displayY": 48.1,
+        "sourceCount": 8,
+        "sourceIds": [
+          "K10381-A-017",
+          "K13844-A-015",
+          "K21621-A-011",
+          "K09843-A-007",
+          "K06046-A-001"
+        ],
+        "address": "부산광역시 해운대구 APEC로 55",
+        "color": "#14b8a6",
+        "c1": "#6d28d9",
+        "c2": "#7c2d12",
+        "icon": "🏟️",
+        "works": [
+          {
+            "title": "굿모닝 프레지던트",
+            "year": "2009",
+            "scene": "부산광역시 해운대구 APEC로 55",
+            "sourceId": "K10381-A-017"
+          },
+          {
+            "title": "레드카펫",
+            "year": "2013",
+            "scene": "부산광역시 해운대구 APEC로 55",
+            "sourceId": "K13844-A-015"
+          },
+          {
+            "title": "야차",
+            "year": "2022",
+            "scene": "부산광역시 해운대구 APEC로 55",
+            "sourceId": "K21621-A-011"
+          },
+          {
+            "title": "울학교 이티",
+            "year": "2008",
+            "scene": "벡스코 앞에서 천성근(김수로)이 버스를 들어올림",
+            "sourceId": "K09843-A-007"
+          },
+          {
+            "title": "내츄럴시티",
+            "year": "2003",
+            "scene": "부산광역시 해운대구 APEC로 55",
+            "sourceId": "K06046-A-001"
+          }
+        ]
+      },
+      {
+        "id": "coast-guard-yeongdo",
+        "name": "남해지방해양경찰청 교육센터(구 부산해사고등학교)",
+        "region": "부산 영도구",
+        "district": "영도구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "해양 훈련장의 폐교 미스터리",
+        "lat": 35.0878224,
+        "lng": 129.0578917,
+        "projectedX": 51.7,
+        "projectedY": 72.5,
+        "offsetX": -6.8,
+        "offsetY": 3.5,
+        "displayX": 44.9,
+        "displayY": 76.0,
+        "sourceCount": 7,
+        "sourceIds": [
+          "K09742-A-006",
+          "K17361-A-034",
+          "K16933-A-004",
+          "K17593-A-029",
+          "K10079-A-010"
+        ],
+        "address": "부산광역시 영도구 와치로 34",
+        "color": "#fde047",
+        "c1": "#9f1239",
+        "c2": "#312e81",
+        "icon": "🌁",
+        "works": [
+          {
+            "title": "눈에는 눈 이에는 이",
+            "year": "2008",
+            "scene": "구 부산해사고등학교에서 촬영, 2007년에 동삼1동 해양대 앞 매립지로 이전하면서 폐교가 됨, 현재는 남해해양경찰청 교육센터와 남해해양경찰특공대 훈련용 건",
+            "sourceId": "K09742-A-006"
+          },
+          {
+            "title": "인랑",
+            "year": "2018",
+            "scene": "폐업",
+            "sourceId": "K17361-A-034"
+          },
+          {
+            "title": "곤지암",
+            "year": "2017",
+            "scene": "부산광역시 영도구 와치로 34",
+            "sourceId": "K16933-A-004"
+          },
+          {
+            "title": "마약왕",
+            "year": "2017",
+            "scene": "부산광역시 영도구 와치로 34",
+            "sourceId": "K17593-A-029"
+          },
+          {
+            "title": "마린보이",
+            "year": "2009",
+            "scene": "부산광역시 영도구 와치로 34",
+            "sourceId": "K10079-A-010"
+          }
+        ]
+      },
+      {
+        "id": "kyungsung-univ",
+        "name": "경성대학교",
+        "region": "부산 남구",
+        "district": "남구",
+        "theme": "부산 로케이션 시네마",
+        "mood": "공원 같은 캠퍼스의 미스터리 단서",
+        "lat": 35.1385163,
+        "lng": 129.0984784,
+        "projectedX": 58.9,
+        "projectedY": 60.5,
+        "offsetX": -10.6,
+        "offsetY": 6.1,
+        "displayX": 48.3,
+        "displayY": 66.6,
+        "sourceCount": 7,
+        "sourceIds": [
+          "K09742-A-003",
+          "K06183-A-004",
+          "K06279-A-004",
+          "K09369-A-004",
+          "K16480-A-009"
+        ],
+        "address": "부산광역시 남구 수영로 309",
+        "color": "#a78bfa",
+        "c1": "#1d4ed8",
+        "c2": "#042f2e",
+        "icon": "🌳",
+        "works": [
+          {
+            "title": "눈에는 눈 이에는 이",
+            "year": "2008",
+            "scene": "부산 경성대학교",
+            "sourceId": "K09742-A-003"
+          },
+          {
+            "title": "페이스",
+            "year": "2004",
+            "scene": "부산광역시 남구 수영로 309",
+            "sourceId": "K06183-A-004"
+          },
+          {
+            "title": "우리형",
+            "year": "2004",
+            "scene": "부산광역시 남구 수영로 309",
+            "sourceId": "K06279-A-004"
+          },
+          {
+            "title": "마을금고 연쇄습격사건",
+            "year": "2007",
+            "scene": "부산광역시 남구 수영로 309",
+            "sourceId": "K09369-A-004"
+          },
+          {
+            "title": "아이 캔 스피크",
+            "year": "2017",
+            "scene": "부산광역시 남구 수영로 309",
+            "sourceId": "K16480-A-009"
+          }
+        ]
+      },
+      {
+        "id": "dongnam-medical-center",
+        "name": "동남권원자력의학원",
+        "region": "부산 기장군",
+        "district": "기장군",
+        "theme": "부산 로케이션 시네마",
+        "mood": "기장 해안 의료원의 서스펜스 컷",
+        "lat": 35.3214145,
+        "lng": 129.2435867,
+        "projectedX": 84.8,
+        "projectedY": 17.2,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "displayX": 84.8,
+        "displayY": 17.2,
+        "sourceCount": 7,
+        "sourceIds": [
+          "K14347-A-007",
+          "K14112-A-022",
+          "K14780-A-014",
+          "K15846-A-012",
+          "K16143-A-014"
+        ],
+        "address": "부산광역시 기장군 장안읍 좌동길 40",
+        "color": "#f43f5e",
+        "c1": "#7c2d12",
+        "c2": "#111827",
+        "icon": "🏥",
+        "works": [
+          {
+            "title": "내부자들",
+            "year": "2015",
+            "scene": "오현수 회장(김홍파)가 병원에 입원해서 닭다리 먹는 장면",
+            "sourceId": "K14347-A-007"
+          },
+          {
+            "title": "우는 남자",
+            "year": "2014",
+            "scene": "부산광역시 기장군 장안읍 좌동길 40",
+            "sourceId": "K14112-A-022"
+          },
+          {
+            "title": "퇴마: 무녀굴",
+            "year": "2015",
+            "scene": "부산광역시 기장군 장안읍 좌동길 40",
+            "sourceId": "K14780-A-014"
+          },
+          {
+            "title": "루시드 드림",
+            "year": "2016",
+            "scene": "부산광역시 기장군 장안읍 좌동길 40",
+            "sourceId": "K15846-A-012"
+          },
+          {
+            "title": "브이아이피",
+            "year": "2016",
+            "scene": "부산광역시 기장군 장안읍 좌동길 40",
+            "sourceId": "K16143-A-014"
+          }
+        ]
+      }
     ];
     const COMMON_MOVES = ['몽타주 컷', '롱테이크', '오프스크린 사운드', '클로즈업', '점프컷', '컬러 그레이딩'];
+
 
     const state = {
       selectedPin: null,
@@ -307,6 +1433,7 @@
       savedPacks: [],
       uploadedCardImages: [],
       packImage: null,
+      bgmOn: false,
       dragging: false,
       dragStartY: 0,
       tear: 0
@@ -318,7 +1445,7 @@
       contextName: $('#contextName'), contextDesc: $('#contextDesc'), contextMeta: $('#contextMeta'), emptyNote: $('#emptyNote'), pack: $('#pack'), packZone: $('#packZone'),
       drawArea: $('#drawArea'), cardStage: $('#cardStage'), counter: $('#counter'), revealBtn: $('#revealBtn'), hitCallout: $('#hitCallout'), collection: $('#collection'),
       collectionGrid: $('#collectionGrid'), collectionSummary: $('#collectionSummary'), newPackBtn: $('#newPackBtn'), backToMapBtn: $('#backToMapBtn'), returnMapBtn: $('#returnMapBtn'),
-      packUpload: $('#packUpload'), cardUpload: $('#cardUpload'), liveStatus: $('#liveStatus')
+      packUpload: $('#packUpload'), cardUpload: $('#cardUpload'), bgmToggle: $('#bgmToggle'), liveStatus: $('#liveStatus')
     };
 
     function announce(msg) { els.liveStatus.textContent = msg; }
@@ -329,18 +1456,39 @@
       return Object.keys(weights).at(-1);
     }
     function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch])); }
-    function artGradient(pin, rarity, index) {
-      const seed = encodeURIComponent(`${pin.id}-${rarity}-${index}-${pin.theme}`);
+    function artGradient(pin, rarity, index, label = pin.name, scene = '') {
+      const safeName = escapeHtml(pin.name);
+      const safeRegion = escapeHtml(pin.region);
+      const safeLabel = escapeHtml(label);
+      const safeScene = escapeHtml(scene || pin.mood);
+      const rare = !['common', 'uncommon'].includes(rarity);
+      const skyline = rare
+        ? "M18 612 L84 560 L132 600 L190 520 L245 586 L312 498 L378 590 L445 542 L520 610 L582 552 L582 840 L18 840Z"
+        : "M24 650 C120 570 195 710 292 610 S455 560 576 642 L576 840 L24 840Z";
+      const bridge = rare
+        ? "M55 522 C190 438 395 438 545 522 M96 522 L96 610 M180 480 L180 642 M300 458 L300 675 M420 480 L420 642 M510 522 L510 610"
+        : "M70 540 C205 500 390 500 530 540";
       const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 840'>
-        <defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop stop-color='${pin.c1}'/><stop offset='.52' stop-color='${pin.c2}'/><stop offset='1' stop-color='${rarity === 'secret' ? '#facc15' : pin.color}'/></linearGradient><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.012 .026' numOctaves='4'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 1 0 0 0 .26 0'/></filter></defs>
+        <defs>
+          <linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop stop-color='${pin.c1}'/><stop offset='.48' stop-color='${pin.c2}'/><stop offset='1' stop-color='${rarity === 'secret' ? '#facc15' : pin.color}'/></linearGradient>
+          <radialGradient id='spot' cx='.58' cy='.28' r='.72'><stop stop-color='white' stop-opacity='.42'/><stop offset='.32' stop-color='${pin.color}' stop-opacity='.28'/><stop offset='1' stop-color='black' stop-opacity='0'/></radialGradient>
+          <filter id='grain'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .8 0 0 0 .12 0'/></filter>
+        </defs>
         <rect width='600' height='840' fill='url(#g)'/>
-        <rect width='600' height='840' filter='url(#n)' opacity='.48'/>
-        <circle cx='${120 + index * 54}' cy='${180 + index * 33}' r='190' fill='${pin.color}' opacity='.23'/>
-        <path d='M60 610 C180 500 280 710 540 520 L540 840 L60 840Z' fill='rgba(0,0,0,.30)'/>
-        <text x='300' y='310' text-anchor='middle' font-size='110'>${pin.icon}</text>
-        <text x='300' y='410' text-anchor='middle' font-family='Arial, sans-serif' font-size='34' font-weight='800' fill='white'>${escapeHtml(pin.region)}</text>
-        <text x='300' y='462' text-anchor='middle' font-family='Arial, sans-serif' font-size='28' fill='white' opacity='.86'>${escapeHtml(pin.theme)}</text>
-        <text x='300' y='760' text-anchor='middle' font-family='Arial, sans-serif' font-size='22' fill='white' opacity='.76'>${seed.slice(0, 24)}</text>
+        <rect width='600' height='840' fill='url(#spot)'/>
+        <rect width='600' height='840' filter='url(#grain)' opacity='.38'/>
+        <g opacity='.24'>${Array.from({length: 7}, (_, i) => `<rect x='${28 + i * 82}' y='34' width='54' height='78' rx='8' fill='none' stroke='white' stroke-width='5'/>`).join('')}</g>
+        <path d='${skyline}' fill='rgba(0,0,0,.38)'/>
+        <path d='${bridge}' fill='none' stroke='rgba(255,255,255,.62)' stroke-width='${rare ? 8 : 5}' stroke-linecap='round'/>
+        <g opacity='.85'>
+          <circle cx='466' cy='168' r='86' fill='${pin.color}' opacity='.30'/>
+          <circle cx='466' cy='168' r='44' fill='white' opacity='.22'/>
+          <text x='126' y='222' text-anchor='middle' font-size='96'>${pin.icon}</text>
+        </g>
+        <text x='300' y='326' text-anchor='middle' font-family='Arial, sans-serif' font-size='38' font-weight='900' fill='white'>${safeName}</text>
+        <text x='300' y='374' text-anchor='middle' font-family='Arial, sans-serif' font-size='26' fill='white' opacity='.88'>${safeRegion} · ${pin.sourceCount} scenes</text>
+        <foreignObject x='70' y='640' width='460' height='118'><div xmlns='http://www.w3.org/1999/xhtml' style='font-family:Arial,sans-serif;color:white;text-align:center;font-weight:800;font-size:26px;line-height:1.18;text-shadow:0 2px 10px #000'>${safeLabel}</div></foreignObject>
+        <foreignObject x='82' y='742' width='436' height='54'><div xmlns='http://www.w3.org/1999/xhtml' style='font-family:Arial,sans-serif;color:#dbeafe;text-align:center;font-size:18px;line-height:1.25'>${safeScene}</div></foreignObject>
       </svg>`;
       return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
     }
@@ -353,14 +1501,15 @@
 
     function renderMap() {
       els.mapCanvas.querySelectorAll('.pin').forEach(n => n.remove());
-      PINS.forEach(pin => {
+      PINS.forEach((pin, index) => {
         const btn = document.createElement('button');
         btn.className = `pin${state.selectedPin?.id === pin.id ? ' selected' : ''}`;
-        btn.style.setProperty('--x', pin.x); btn.style.setProperty('--y', pin.y); btn.style.setProperty('--pin', pin.color); btn.style.setProperty('--glow', `${pin.color}55`);
+        btn.style.setProperty('--x', `${pin.displayX}%`); btn.style.setProperty('--y', `${pin.displayY}%`); btn.style.setProperty('--pin', pin.color); btn.style.setProperty('--glow', `${pin.color}55`); btn.style.zIndex = String(40 + PINS.length - index);
         btn.type = 'button';
         btn.dataset.pinId = pin.id;
         btn.dataset.testid = `pin-${pin.id}`;
-        btn.innerHTML = `<span><span class="pin-dot"></span><strong>${escapeHtml(pin.name)}</strong></span><small>${escapeHtml(pin.region)} · ${escapeHtml(pin.theme)}</small>`;
+        btn.title = `${pin.name} · ${pin.sourceCount}회 · ${pin.works[0]?.title || pin.theme}`;
+        btn.innerHTML = `<span><span class="pin-dot"></span><strong>${escapeHtml(pin.name)}</strong></span><small><span class="pin-count">${pin.sourceCount}회</span> · ${escapeHtml(pin.district)} · ${escapeHtml(pin.works[0]?.title || pin.theme)}</small>`;
         btn.addEventListener('click', () => selectPin(pin.id));
         els.mapCanvas.appendChild(btn);
       });
@@ -388,38 +1537,45 @@
     function renderContext() {
       const pin = state.selectedPin;
       if (!pin) return;
-      els.contextName.textContent = `${pin.name} · ${pin.theme}`;
-      els.contextDesc.textContent = `${pin.mood}. 마지막 rare 이미지는 이 지역성과 영화 무드를 함께 반영합니다.`;
-      els.contextMeta.innerHTML = `<span class="chip">${escapeHtml(pin.region)}</span><span class="chip">${escapeHtml(pin.theme)}</span><span class="chip">위치 인증 없음</span>`;
-      els.statusTitle.textContent = state.packOpened ? 'B/C · 팩 개봉 진행 중' : 'A1 · 봉인된 카드팩 준비';
-      els.statusDesc.textContent = `${pin.region} 핀에서 얻은 위치 테마 카드팩입니다.`;
-      els.sideTitle.textContent = `${pin.region} 카드팩`;
+      els.contextName.textContent = `${pin.name} · ${pin.region}`;
+      const works = pin.works.map(w => `${w.title}${w.year ? `(${w.year})` : ''}`).slice(0, 3).join(' · ');
+      els.contextDesc.textContent = `${pin.mood}. CSV에서 이 장소는 ${pin.sourceCount}회 등장하며 대표 작품은 ${works}입니다.`;
+      els.contextMeta.innerHTML = `<span class="chip">CSV ${pin.sourceCount}회</span><span class="chip">${escapeHtml(pin.district)}</span><span class="chip">${pin.lat.toFixed(4)}, ${pin.lng.toFixed(4)}</span><span class="chip">위치 인증 없음</span>`;
+      els.statusTitle.textContent = state.packOpened ? 'B/C · 부산 팩 개봉 진행 중' : 'A1 · 부산 CSV 카드팩 준비';
+      els.statusDesc.textContent = `${pin.name}에서 촬영된 작품 이력 기반 카드팩입니다.`;
+      els.sideTitle.textContent = `${pin.name} 카드팩`;
       els.sideCopy.textContent = '상단을 드래그하거나 클릭해서 열고, 한 장씩 뒤집어 마지막 hit 카드를 확인하세요.';
     }
 
     function generatePack(pin) {
-      const ordinary = [0,1,2,3].map(i => ({
-        id: `${pin.id}-card-${Date.now()}-${i}`,
-        rarity: i < 3 ? 'common' : 'uncommon',
-        role: i < 3 ? 'COMMON' : 'UNCOMMON',
-        name: i < 3 ? `${pin.region} ${COMMON_MOVES[(i + pin.id.length) % COMMON_MOVES.length]}` : `${pin.theme} 시퀀스`,
-        type: i < 3 ? '무드 카드' : '장면 카드',
-        move: COMMON_MOVES[(i * 2 + pin.name.length) % COMMON_MOVES.length],
-        desc: `${pin.mood}에서 포착한 ${pin.theme}의 단서입니다.`,
-        pin,
-        art: imageFor(i) || artGradient(pin, i < 3 ? 'common' : 'uncommon', i)
-      }));
+      const ordinary = [0,1,2,3].map(i => {
+        const work = pin.works[i % pin.works.length] || { title: pin.name, year: '', scene: pin.mood };
+        const rarity = i < 3 ? 'common' : 'uncommon';
+        const move = COMMON_MOVES[(i * 2 + pin.name.length) % COMMON_MOVES.length];
+        return {
+          id: `${pin.id}-card-${Date.now()}-${i}`,
+          rarity,
+          role: i < 3 ? 'COMMON' : 'UNCOMMON',
+          name: i < 3 ? `${work.title}의 ${move}` : `${pin.name} 장면 시퀀스`,
+          type: i < 3 ? '작품 무드 카드' : '장면 카드',
+          move,
+          desc: work.scene || `${pin.mood}에서 포착한 부산 로케이션 단서입니다.`,
+          pin,
+          art: imageFor(i) || artGradient(pin, rarity, i, work.title, work.scene)
+        };
+      });
       const hitGrade = choiceWeighted(RARITY_WEIGHTS);
+      const signature = pin.works.map(w => w.title).slice(0, 3).join(' · ');
       const hit = {
         id: `${pin.id}-hit-${Date.now()}`,
         rarity: hitGrade,
         role: hitGrade.toUpperCase(),
         name: `${pin.name}의 Rare Frame`,
-        type: '대표 이미지',
-        move: hitGrade === 'secret' ? '시크릿 라이트' : hitGrade === 'ultra' ? '울트라 글레어' : '홀로 셔머',
-        desc: `${pin.region}의 장소감과 ${pin.theme}의 영화적 이미지를 결합한 rare 컬렉션 카드입니다.`,
+        type: '대표 생성 이미지',
+        move: hitGrade === 'secret' ? '시크릿 부산 라이트' : hitGrade === 'ultra' ? '울트라 로케이션 글레어' : '홀로 시네마 셔머',
+        desc: `${pin.region}의 ${pin.sourceCount}개 촬영 이력과 ${signature}의 무드를 결합한 original generated rare 카드입니다.`,
         pin,
-        art: imageFor(4) || artGradient(pin, hitGrade, 4)
+        art: imageFor(4) || artGradient(pin, hitGrade, 4, 'RARE BUSAN FRAME', signature)
       };
       return [...ordinary, hit];
     }
@@ -556,12 +1712,12 @@
       els.drawArea.classList.add('hidden');
       els.collection.classList.add('hidden');
       els.contextName.textContent = '아직 선택된 핀이 없습니다';
-      els.contextDesc.textContent = '지도에서 핀을 눌러 지역과 영화 무드가 결합된 카드팩을 생성하세요.';
+      els.contextDesc.textContent = '지도에서 부산 촬영지 핀을 눌러 실제 작품 이력 기반 카드팩을 생성하세요.';
       els.contextMeta.innerHTML = '';
-      els.sideTitle.textContent = '핀을 고르면 팩이 깨어납니다';
-      els.sideCopy.textContent = '첫 번째 버전은 실제 방문 인증 없이 지도 탐색과 수집 재미에 집중합니다.';
-      els.statusTitle.textContent = 'A0 · 지도에서 핀을 선택하세요';
-      els.statusDesc.textContent = '위치 인증 없이 핀 클릭만으로 카드팩을 얻는 MVP입니다.';
+      els.sideTitle.textContent = '부산 촬영지를 고르면 팩이 깨어납니다';
+      els.sideCopy.textContent = '방문 인증 없이, 실제 부산 로케이션 데이터와 생성 이미지/BGM으로 수집 재미에 집중합니다.';
+      els.statusTitle.textContent = 'A0 · 부산 촬영지 핀을 선택하세요';
+      els.statusDesc.textContent = 'CSV 기반 부산 영화 로케이션 핀 16개를 대표 카드팩으로 엽니다.';
       els.revealBtn.onclick = revealNext;
       renderMap();
     }
@@ -575,10 +1731,70 @@
       els.pack.addEventListener('pointercancel', () => { state.dragging = false; if (!state.packOpened) els.pack.style.setProperty('--tear', '0'); });
     }
 
+    let audioEngine = null;
+    function ensureAudioEngine() {
+      if (audioEngine) return audioEngine;
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+      const ctx = new AudioCtor();
+      const master = ctx.createGain();
+      master.gain.value = 0.055;
+      master.connect(ctx.destination);
+      const delay = ctx.createDelay();
+      delay.delayTime.value = 0.32;
+      const feedback = ctx.createGain();
+      feedback.gain.value = 0.22;
+      delay.connect(feedback); feedback.connect(delay); delay.connect(master);
+      const nodes = [];
+      function tone(freq, type, gainValue, target = master) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type; osc.frequency.value = freq; gain.gain.value = gainValue;
+        osc.connect(gain); gain.connect(target); osc.start();
+        nodes.push(osc, gain);
+      }
+      tone(55, 'sine', 0.22);
+      tone(82.41, 'triangle', 0.10, delay);
+      tone(164.82, 'sine', 0.035, delay);
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      lfo.frequency.value = 0.08; lfoGain.gain.value = 0.025;
+      lfo.connect(lfoGain); lfoGain.connect(master.gain); lfo.start();
+      nodes.push(lfo, lfoGain, delay, feedback, master);
+      audioEngine = { ctx, master, nodes };
+      return audioEngine;
+    }
+    async function toggleBgm() {
+      const engine = ensureAudioEngine();
+      if (!engine) {
+        els.bgmToggle.textContent = 'BGM 미지원';
+        els.bgmToggle.disabled = true;
+        announce('이 브라우저는 BGM을 지원하지 않습니다.');
+        return;
+      }
+      if (engine.ctx.state === 'suspended') await engine.ctx.resume();
+      state.bgmOn = !state.bgmOn;
+      engine.master.gain.setTargetAtTime(state.bgmOn ? 0.055 : 0.0001, engine.ctx.currentTime, 0.08);
+      if (!state.bgmOn) setTimeout(() => { if (!state.bgmOn && engine.ctx.state === 'running') engine.ctx.suspend(); }, 220);
+      els.bgmToggle.textContent = state.bgmOn ? 'BGM 끄기' : 'BGM 켜기';
+      els.bgmToggle.classList.toggle('audio-on', state.bgmOn);
+      els.bgmToggle.setAttribute('aria-pressed', String(state.bgmOn));
+      announce(state.bgmOn ? '부산 시네마 BGM이 켜졌습니다.' : 'BGM을 껐습니다.');
+    }
+
+    function revokeObjectUrl(url) {
+      if (url && url.startsWith('blob:')) URL.revokeObjectURL(url);
+    }
+    function revokeUploadedUrls() {
+      revokeObjectUrl(state.packImage);
+      state.uploadedCardImages.forEach(revokeObjectUrl);
+    }
+
     function bindUploads() {
       els.packUpload.addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+        revokeObjectUrl(state.packImage);
         state.packImage = URL.createObjectURL(file);
         els.pack.style.setProperty('--pack-image', `url("${state.packImage}")`);
         announce('팩 이미지가 반영되었습니다.');
@@ -602,10 +1818,12 @@
       bindPackOpening();
       bindUploads();
       els.revealBtn.onclick = revealNext;
+      els.bgmToggle.addEventListener('click', toggleBgm);
+      window.addEventListener('beforeunload', revokeUploadedUrls);
       els.newPackBtn.addEventListener('click', () => { if (state.selectedPin) selectPin(state.selectedPin.id); });
       els.backToMapBtn.addEventListener('click', resetToMap);
       els.returnMapBtn.addEventListener('click', resetToMap);
-      window.__HOLO_APP__ = { state, selectPin, openPack, revealNext, saveCurrentPack, resetToMap, PINS };
+      window.__HOLO_APP__ = { state, selectPin, openPack, revealNext, saveCurrentPack, resetToMap, PINS, DATA_PROVENANCE };
     }
 
     init();

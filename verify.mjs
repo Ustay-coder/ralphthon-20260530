@@ -39,6 +39,12 @@ results.static.cardImagesConfig = /const\s+CARD_IMAGES\s*=\s*\[/.test(html);
 check(results.static.cardImagesConfig, 'CARD_IMAGES configuration block missing');
 results.static.inlineCssJs = html.includes('<style>') && html.includes('<script>') && !html.includes('src="') && !html.includes("src='");
 check(results.static.inlineCssJs, 'index.html must keep CSS/JS inline and avoid runtime script src dependencies');
+results.static.busanProvenance = html.includes('const DATA_PROVENANCE') && html.includes('busanRowsWithCoordinates') && html.includes('1540');
+check(results.static.busanProvenance, 'Busan CSV provenance block missing or wrong count');
+results.static.noFakePins = !/(hongdae|jeju|gangneung|jongno|서울 홍대|제주 오름|강릉 해변)/.test(html);
+check(results.static.noFakePins, 'Old fake non-Busan pin data still present');
+results.static.bgmToggle = html.includes('bgmToggle') && html.includes('AudioContext');
+check(results.static.bgmToggle, 'BGM toggle/WebAudio implementation missing');
 
 async function shot(page, name) {
   const path = join(outDir, `${name}.png`);
@@ -88,12 +94,28 @@ async function runMainViewport(browser, vp) {
   const { context, page } = await newObservedPage(browser, vp, vp.name);
   await page.waitForSelector('[data-testid="map"]');
   const pinCount = await page.locator('[data-testid^="pin-"]').count();
-  check(pinCount >= 5, `${vp.name}: expected >=5 pins, got ${pinCount}`);
+  check(pinCount >= 12 && pinCount <= 24, `${vp.name}: expected 12-24 Busan pins, got ${pinCount}`);
+  const dataState = await page.evaluate(() => ({ provenance: window.__HOLO_APP__.DATA_PROVENANCE, pins: window.__HOLO_APP__.PINS.map(p => ({ id: p.id, region: p.region, lat: p.lat, lng: p.lng, projectedX: p.projectedX, projectedY: p.projectedY, offsetX: p.offsetX, offsetY: p.offsetY, displayX: p.displayX, displayY: p.displayY, sourceCount: p.sourceCount, sourceIds: p.sourceIds?.length, works: p.works?.length, art: p.name })) }));
+  check(dataState.provenance?.busanRowsWithCoordinates === 1540, `${vp.name}: provenance count mismatch`);
+  check(dataState.provenance?.selectedPins === pinCount, `${vp.name}: selected pin count mismatch`);
+  check(/^([a-f0-9]{64})$/.test(dataState.provenance?.sourceSha256 || ''), `${vp.name}: source checksum missing`);
+  check(dataState.pins.every(p => p.id && p.region.startsWith('부산 ') && Number.isFinite(p.lat) && Number.isFinite(p.lng) && Number.isFinite(p.projectedX) && Number.isFinite(p.projectedY) && Number.isFinite(p.offsetX) && Number.isFinite(p.offsetY) && Number.isFinite(p.displayX) && Number.isFinite(p.displayY) && p.sourceCount > 0 && p.sourceIds > 0 && p.works > 0), `${vp.name}: invalid Busan pin metadata`);
+  const bbox = dataState.provenance.bbox;
+  const projected = ({ lat, lng }) => ({ x: +(8 + (lng - bbox.minLng) / (bbox.maxLng - bbox.minLng) * 84).toFixed(1), y: +(8 + (bbox.maxLat - lat) / (bbox.maxLat - bbox.minLat) * 84).toFixed(1) });
+  for (const pin of dataState.pins) {
+    const expected = projected(pin);
+    check(Math.abs(pin.projectedX - expected.x) <= 0.15 && Math.abs(pin.projectedY - expected.y) <= 0.15, `${vp.name}: projected coordinate mismatch for ${pin.id}`);
+    check(Math.abs(pin.displayX - (pin.projectedX + pin.offsetX)) <= 0.15 && Math.abs(pin.displayY - (pin.projectedY + pin.offsetY)) <= 0.15, `${vp.name}: display offset mismatch for ${pin.id}`);
+  }
   await shot(page, `${vp.name}-A0-map`);
 
-  await page.click('[data-testid="pin-hongdae"]');
+  await page.click('[data-testid="pin-busan-film-studio"]');
   await page.waitForSelector('[data-testid="pack"]:not(.hidden)');
   await assertPackComposition(page, vp.name);
+  const selectedState = await page.evaluate(() => ({ context: document.querySelector('#contextCard')?.textContent || '', arts: window.__HOLO_APP__.state.currentPack.map(c => c.art), names: window.__HOLO_APP__.state.currentPack.map(c => c.name) }));
+  check(selectedState.context.includes('CSV') && selectedState.context.includes('부산'), `${vp.name}: context missing Busan CSV metadata`);
+  check(selectedState.arts.every(a => a.includes('data:image/svg+xml')), `${vp.name}: generated SVG art missing before uploads`);
+  check(selectedState.names.some(n => /달마야|연평해전|아수라|강철비|퍼펙트맨/.test(n)), `${vp.name}: cards not using representative works`);
   await shot(page, `${vp.name}-A1-sealed-pack`);
 
   const { cx, cy } = await openByDrag(page);
@@ -141,8 +163,18 @@ async function runBranchCoverage(browser) {
   const vp = { name: 'branches', width: 1280, height: 800 };
   const { context, page } = await newObservedPage(browser, vp, 'branches');
 
+  // BGM toggle branch must start only from a user gesture and be reversible.
+  await page.click('[data-testid="bgm-toggle"]');
+  await page.waitForTimeout(120);
+  const bgmOn = await page.getAttribute('[data-testid="bgm-toggle"]', 'aria-pressed');
+  check(bgmOn === 'true', `BGM did not toggle on: ${bgmOn}`);
+  await page.click('[data-testid="bgm-toggle"]');
+  const bgmOff = await page.getAttribute('[data-testid="bgm-toggle"]', 'aria-pressed');
+  check(bgmOff === 'false', `BGM did not toggle off: ${bgmOff}`);
+  results.branches.bgmToggle = true;
+
   // Pack/card upload branch before reveal; object URLs should apply to current UI/pack.
-  await page.click('[data-testid="pin-jongno"]');
+  await page.click('[data-testid="pin-jagalchi-market"]');
   await page.setInputFiles('#packUpload', uploadPng);
   await page.setInputFiles('#cardUpload', uploadPng);
   const uploadState = await page.evaluate(() => ({
@@ -172,7 +204,9 @@ async function runBranchCoverage(browser) {
   for (let i = 0; i < 4; i++) await page.click('#revealBtn');
   await page.waitForSelector('[data-testid="hit-card"].flipped');
   await page.click('#returnMapBtn');
-  await page.click('[data-testid="pin-busan"]');
+  const resetCopy = await page.evaluate(() => ({ title: document.querySelector('#statusTitle')?.textContent || '', desc: document.querySelector('#statusDesc')?.textContent || '', side: document.querySelector('#sideTitle')?.textContent || '' }));
+  check(resetCopy.title.includes('부산 촬영지') && resetCopy.desc.includes('CSV 기반') && resetCopy.side.includes('부산 촬영지'), `reset copy not Busan-specific: ${JSON.stringify(resetCopy)}`);
+  await page.click('[data-testid="pin-gwangan-bridge"]');
   await page.click('[data-testid="pack"]');
   await page.waitForSelector('[data-testid="draw-area"]:not(.hidden)');
   await page.click('#revealBtn');
