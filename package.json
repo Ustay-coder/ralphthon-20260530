@@ -1,0 +1,17 @@
+{
+  "name": "ralphthon-20260530",
+  "version": "1.0.0",
+  "description": "Map-pin movie themed holo card pack MVP",
+  "main": "index.js",
+  "scripts": {
+    "test": "node verify.mjs",
+    "verify": "node verify.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.60.0"
+  }
+}

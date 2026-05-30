@@ -1,0 +1,7 @@
+.omx/
+.codex/
+node_modules/
+screenshots/
+AGENTS.md
+DEFECTS.md
+PROGRESS.md
