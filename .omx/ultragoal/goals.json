@@ -1,7 +1,7 @@
 {
   "version": 1,
   "createdAt": "2026-05-30T07:10:20.072Z",
-  "updatedAt": "2026-05-30T07:10:30.232Z",
+  "updatedAt": "2026-05-30T17:41:41.280Z",
   "briefPath": ".omx/ultragoal/brief.md",
   "goalsPath": ".omx/ultragoal/goals.json",
   "ledgerPath": ".omx/ultragoal/ledger.jsonl",
@@ -11,85 +11,110 @@
       "id": "G001-omx-context-busan-movie-cardpack-ass",
       "title": "`.omx/context/busan-movie-cardpack-assets-20260530T070200Z.md`",
       "objective": "`.omx/context/busan-movie-cardpack-assets-20260530T070200Z.md`",
-      "status": "in_progress",
+      "status": "complete",
       "attempt": 1,
       "createdAt": "2026-05-30T07:10:20.072Z",
-      "updatedAt": "2026-05-30T07:10:30.232Z",
-      "startedAt": "2026-05-30T07:10:30.232Z"
+      "updatedAt": "2026-05-30T17:29:05.451Z",
+      "startedAt": "2026-05-30T07:10:30.232Z",
+      "completedAt": "2026-05-30T17:29:05.451Z",
+      "evidence": "Context artifact created and updated: .omx/context/busan-movie-cardpack-assets-20260530T070200Z.md documents Busan movie/book pins, unique HIT assets, generated common-card illustration requirement, centered cutting overlay, WebAudio constraints, and npm test evidence."
     },
     {
       "id": "G002-omx-plans-prd-busan-movie-cardpack-a",
       "title": "`.omx/plans/prd-busan-movie-cardpack-assets.md`",
       "objective": "`.omx/plans/prd-busan-movie-cardpack-assets.md`",
-      "status": "pending",
-      "attempt": 0,
+      "status": "complete",
+      "attempt": 1,
       "createdAt": "2026-05-30T07:10:20.072Z",
-      "updatedAt": "2026-05-30T07:10:20.072Z"
+      "updatedAt": "2026-05-30T17:29:29.638Z",
+      "startedAt": "2026-05-30T17:29:05.593Z",
+      "completedAt": "2026-05-30T17:29:29.638Z",
+      "evidence": "PRD artifact exists: .omx/plans/prd-busan-movie-cardpack-assets.md captures Busan map, per-pack unique common/HIT imagery, generated assets, centered pack cut UX, safety constraints, and acceptance criteria."
     },
     {
       "id": "G003-omx-plans-test-spec-busan-movie-card",
       "title": "`.omx/plans/test-spec-busan-movie-cardpack-assets.md`",
       "objective": "`.omx/plans/test-spec-busan-movie-cardpack-assets.md`",
-      "status": "pending",
-      "attempt": 0,
+      "status": "complete",
+      "attempt": 1,
       "createdAt": "2026-05-30T07:10:20.072Z",
-      "updatedAt": "2026-05-30T07:10:20.072Z"
+      "updatedAt": "2026-05-30T17:29:29.935Z",
+      "startedAt": "2026-05-30T17:29:29.786Z",
+      "completedAt": "2026-05-30T17:29:29.935Z",
+      "evidence": "Test spec exists: .omx/plans/test-spec-busan-movie-cardpack-assets.md defines npm test/static/Playwright coverage for unique ordinary visual cards, HIT art, Busan coordinates, opening overlay, upload/BGM branches, screenshots, and zero errors."
     },
     {
       "id": "G004-omx-consensus-architect-review-busan",
       "title": "`.omx/consensus/architect-review-busan-movie-cardpack-assets.md`",
       "objective": "`.omx/consensus/architect-review-busan-movie-cardpack-assets.md`",
-      "status": "pending",
-      "attempt": 0,
+      "status": "complete",
+      "attempt": 1,
       "createdAt": "2026-05-30T07:10:20.072Z",
-      "updatedAt": "2026-05-30T07:10:20.072Z"
+      "updatedAt": "2026-05-30T17:29:30.230Z",
+      "startedAt": "2026-05-30T17:29:30.079Z",
+      "completedAt": "2026-05-30T17:29:30.230Z",
+      "evidence": "Architect consensus artifact exists: .omx/consensus/architect-review-busan-movie-cardpack-assets.md status CLEAR with static-app tradeoffs and no blocking architecture follow-up."
     },
     {
       "id": "G005-omx-consensus-critic-review-busan-mo",
       "title": "`.omx/consensus/critic-review-busan-movie-cardpack-assets.md`",
       "objective": "`.omx/consensus/critic-review-busan-movie-cardpack-assets.md`",
-      "status": "pending",
-      "attempt": 0,
+      "status": "complete",
+      "attempt": 1,
       "createdAt": "2026-05-30T07:10:20.072Z",
-      "updatedAt": "2026-05-30T07:10:20.072Z"
+      "updatedAt": "2026-05-30T17:29:30.535Z",
+      "startedAt": "2026-05-30T17:29:30.383Z",
+      "completedAt": "2026-05-30T17:29:30.535Z",
+      "evidence": "Critic consensus artifact exists: .omx/consensus/critic-review-busan-movie-cardpack-assets.md status CLEAR, challenging repeated art, decorative pins, clipped opening, audio/upload constraints, and cosmetic-only risk."
     },
     {
       "id": "G006-parse-users-jeean-downloads-csv-as-c",
       "title": "Parse `/Users/jeean/Downloads/영화 로케이션 촬영 이력.csv` as cp949, filter `시도...",
       "objective": "Parse `/Users/jeean/Downloads/영화 로케이션 촬영 이력.csv` as cp949, filter `시도 === 부산광역시` and valid coordinates, record provenance count 1540, select representative top Busan locations, and fully replace fake pins.",
-      "status": "pending",
-      "attempt": 0,
+      "status": "complete",
+      "attempt": 1,
       "createdAt": "2026-05-30T07:10:20.072Z",
-      "updatedAt": "2026-05-30T07:10:20.072Z"
+      "updatedAt": "2026-05-30T17:29:30.827Z",
+      "startedAt": "2026-05-30T17:29:30.681Z",
+      "completedAt": "2026-05-30T17:29:30.827Z",
+      "evidence": "index.html DATA_PROVENANCE records Busan rows with coordinates count 1540; old fake pins removed; PINS contain 12 Busan lat/lng places with coordinate projection verified by npm test."
     },
     {
       "id": "G007-implement-procedural-original-svg-da",
       "title": "Implement procedural original SVG/data-URL card images and a safe Web...",
       "objective": "Implement procedural original SVG/data-URL card images and a safe WebAudio BGM toggle in `index.html`; no copyrighted stills/audio, no external runtime dependency, no local persistence, no geolocation.",
-      "status": "pending",
-      "attempt": 0,
+      "status": "complete",
+      "attempt": 1,
       "createdAt": "2026-05-30T07:10:20.072Z",
-      "updatedAt": "2026-05-30T07:10:20.072Z"
+      "updatedAt": "2026-05-30T17:29:31.112Z",
+      "startedAt": "2026-05-30T17:29:30.968Z",
+      "completedAt": "2026-05-30T17:29:31.112Z",
+      "evidence": "index.html implements original generated SVG illustration cards for non-HIT cards, unique generated PNG HIT assets per pin, centered pack opening/cut sound via WebAudio, BGM toggle, no local persistence/geolocation/external runtime JS; npm test passes."
     },
     {
       "id": "G008-update-verify-mjs-to-remove-stale-fa",
       "title": "Update `verify.mjs` to remove stale fake selectors and prove Busan da...",
       "objective": "Update `verify.mjs` to remove stale fake selectors and prove Busan data, generated art, BGM toggle, exact 5-card pack, upload freeze, click fallback, desktop/mobile screenshots, zero console/page errors.",
-      "status": "pending",
-      "attempt": 0,
+      "status": "complete",
+      "attempt": 1,
       "createdAt": "2026-05-30T07:10:20.072Z",
-      "updatedAt": "2026-05-30T07:10:20.072Z"
+      "updatedAt": "2026-05-30T17:29:31.422Z",
+      "startedAt": "2026-05-30T17:29:31.265Z",
+      "completedAt": "2026-05-30T17:29:31.422Z",
+      "evidence": "verify.mjs updated and npm test passes: Busan data, unique common/HIT card art, exact 5-card pack, BGM toggle, upload freeze, click centered opening fallback, desktop/mobile screenshots, zero console/page errors."
     },
     {
       "id": "G009-update-docs-and-pass-final-cleanup-r",
       "title": "Update docs and pass final cleanup/review gate.",
       "objective": "Update docs and pass final cleanup/review gate.",
-      "status": "pending",
-      "attempt": 0,
+      "status": "complete",
+      "attempt": 1,
       "createdAt": "2026-05-30T07:10:20.072Z",
-      "updatedAt": "2026-05-30T07:10:20.072Z"
+      "updatedAt": "2026-05-30T17:41:41.280Z",
+      "startedAt": "2026-05-30T17:29:31.561Z",
+      "evidence": "Final docs and quality gate complete: README/.omx artifacts updated; npm test passed; git diff --check, JSON parse, verify.mjs syntax, inline script syntax all passed; ai-slop cleanup report passed; independent code-reviewer APPROVE and architect CLEAR.",
+      "completedAt": "2026-05-30T17:41:41.280Z"
     }
   ],
-  "codexObjective": "Complete the durable ultragoal plan in .omx/ultragoal/goals.json, including later accepted/appended stories, under the original brief constraints; use .omx/ultragoal/ledger.jsonl as the audit trail.",
-  "activeGoalId": "G001-omx-context-busan-movie-cardpack-ass"
+  "codexObjective": "Complete the durable ultragoal plan in .omx/ultragoal/goals.json, including later accepted/appended stories, under the original brief constraints; use .omx/ultragoal/ledger.jsonl as the audit trail."
 }

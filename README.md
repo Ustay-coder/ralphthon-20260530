@@ -1,21 +1,26 @@
-# HOLO MAP PACK
+# HOLO MAP PACK — Busan Movie·Book Edition
 
-위치 인증 없이 지도 핀을 선택해 영화 테마 홀로 카드팩을 열고 rare 이미지를 컬렉션하는 싱글파일 웹 MVP입니다.
+부산 문화 핀을 고르고, 각 지역마다 다른 영화·책 테마 홀로 카드팩을 여는 싱글파일 웹 MVP입니다. 지도는 원격 타일 없이 로컬 벡터 부산 베이스맵과 좌표 기반 핀으로 구성되고, 5번째 HIT 카드는 지역별 고유 생성 이미지가 나옵니다.
 
 ## Run
-
-Open `index.html` directly in a browser, or run the verification harness:
 
 ```sh
 npm install
 npm test
 ```
 
+또는 `index.html`을 브라우저에서 직접 열 수 있습니다.
+
 ## Features
 
-- Map pin entry without location verification
-- Contextual sealed pack per selected place
-- Drag or click pack opening interaction
-- Five-card reveal flow with graded holo effects
-- In-memory collection grid with rare hit emphasis
-- Optional pack and card image upload using object URLs
+- 부산 영화·책 문화 핀 12개와 원격 타일 없는 좌표 기반 로컬 벡터 부산 지도
+- 핀마다 다른 5장 카드팩: 4장 기본 SVG 카드 + 1장 고유 Ultra Rare HIT 이미지
+- `assets/cards/`의 원본 생성 홀로그래픽 카드 이미지 사용
+- 카드팩 클릭/드래그 오픈: 중앙 확대, 컷팅 애니메이션, WebAudio 컷팅 사운드
+- 큰 중앙 카드 뽑기 화면과 홀로/포인터 반사 효과
+- 인메모리 컬렉션, BGM 토글, 팩/카드 이미지 업로드
+- 로컬 저장소·위치 인증·외부 런타임 스크립트 없음
+
+## Verification
+
+`npm test`는 Playwright로 데스크톱/모바일 플로우를 실행하고 `screenshots/`에 증거 이미지를 저장합니다. 검증 항목에는 부산 provenance, 좌표 투영, 지역별 고유 기본 카드 4장과 HIT 카드, 중앙 팩 오픈, 업로드 동결, BGM 토글, 콘솔/페이지 에러 없음이 포함됩니다.
